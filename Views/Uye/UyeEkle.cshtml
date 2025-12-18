@@ -1,0 +1,56 @@
+﻿@model Library.Models.Entity.Üye
+
+@{
+    ViewBag.Title = "Üye Ekle";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+<h2>Üye Ekle</h2>
+
+@using (Html.BeginForm("UyeEkle", "Uye", FormMethod.Post))
+{
+    <div class="form-group" style="margin-top:15px">
+        <label>Üye ID</label>
+        @Html.TextBoxFor(x => x.Üye_ID, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.Üye_ID, "", new { @style = "color:forestgreen" })
+    </div>
+
+    <div class="form-group" style="margin-top:15px">
+        <label>Üye Adı</label>
+        @Html.TextBoxFor(x => x.Üye_Ad, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.Üye_Ad, "", new { @style = "color:forestgreen" })
+    </div>
+
+    <div class="form-group" style="margin-top:15px">
+        <label>Üye Soyadı</label>
+        @Html.TextBoxFor(x => x.Üye_Soyad, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.Üye_Soyad, "", new { @style = "color:forestgreen" })
+    </div>
+
+    <div class="form-group" style="margin-top:15px">
+        <label>Mail Adresi</label>
+        @Html.TextBoxFor(x => x.Üye_Mail, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.Üye_Mail, "", new { @style = "color:forestgreen" })
+    </div>
+
+    <div class="form-group" style="margin-top:15px">
+        <label>Telefon</label>
+        @Html.TextBoxFor(x => x.Üye_Tel, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.Üye_Tel, "", new { @style = "color:forestgreen" })
+    </div>
+    <div class="form-group">
+        <label>Doğum Tarihi</label>
+        @Html.TextBoxFor(x => x.Üye_DoğumTarihi, new { @class = "form-control", type = "date" })
+        @Html.ValidationMessageFor(x => x.Üye_DoğumTarihi, "", new { @style = "color:forestgreen" })
+    </div>
+    <div class="form-group" style="margin-top:15px">
+        <label>Şifre</label>
+        @Html.PasswordFor(x => x.Şifre, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.Şifre, "", new { @style = "color:forestgreen" })
+    </div>
+
+
+    <div style="margin-top:15px">
+        <button class="btn btn-info" id="Btn1" type="submit">Üye Ekle</button>
+    </div>
+}

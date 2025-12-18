@@ -1,0 +1,29 @@
+﻿@model Library.Models.Entity.Personel
+@{
+    ViewBag.Title = "PersonelEkle";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+<h2>Yeni Personel Ekle</h2>
+
+@using (Html.BeginForm())
+{
+    <div class="form-group">
+        <label>Personel ID</label>
+        @Html.TextBoxFor(x => x.Personel_ID, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.Personel_ID, "", new { @style = "color:red" })
+    </div>
+    <div class="form-group">
+        <label>Personel Adı</label>
+        @Html.TextBoxFor(x => x.Personel_Ad, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.Personel_Ad, "", new { @style = "color:red" })
+    </div>
+    <div class="form-group" style="margin-top:10px">
+        <label>Personel Soyadı</label>
+        @Html.TextBoxFor(x => x.Personel_Soyad, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.Personel_Soyad, "", new { @style = "color:red" })
+    </div>
+    <div style="margin-top:15px">
+        <button class="btn btn-info">Personel Ekle</button>
+    </div>
+}

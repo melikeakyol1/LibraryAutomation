@@ -1,0 +1,23 @@
+﻿@using Library.Models.Entity
+@model List<Ödünç>
+@{
+    ViewBag.Title = "UyeKitapGecmis";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+<h2>Üye: @ViewBag.u1</h2>
+<br />
+<table class="table table-danger">
+    <tr>
+        <th>Kitap </th>
+        <th>Alış Tarihi</th>
+        <th>İade Tarihi</th>
+    </tr>
+    @foreach (var x in Model)
+    {
+        <tr>
+            <td>@x.Kitap_ISBN</td>
+            <td>@Convert.ToDateTime(x.Alış_Tarihi).ToString("dd/MM/yyyy")</td>
+            <td>@Convert.ToDateTime(x.Teslim_Tarihi).ToString("dd/MM/yyyy")</td>
+        </tr>
+    }
+</table>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="6175f34655474772ad7e115360c4e3c7" Name="Diagram1" ZoomLevel="71">
+        <EntityTypeShape EntityType="LibraryAutomationModel.Ceza" Width="1.5" PointX="3" PointY="18.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryAutomationModel.Ceza_Alım" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryAutomationModel.İşlem_Yapar" Width="1.5" PointX="5.25" PointY="6.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryAutomationModel.Kategori" Width="1.5" PointX="0.75" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryAutomationModel.Kitap" Width="1.5" PointX="3" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryAutomationModel.Kontrol_Eder" Width="1.5" PointX="7.5" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryAutomationModel.Ödünç" Width="1.5" PointX="5.25" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryAutomationModel.Personel" Width="1.5" PointX="3" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryAutomationModel.Personel_iletişim" Width="1.5" PointX="5.25" PointY="15.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryAutomationModel.Stok" Width="1.5" PointX="5.25" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryAutomationModel.sysdiagrams" Width="1.5" PointX="7.75" PointY="2" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryAutomationModel.Üye" Width="1.5" PointX="3" PointY="2.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryAutomationModel.Yayınevi" Width="1.5" PointX="0.75" PointY="6.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryAutomationModel.Yayınevi_İletişim" Width="1.5" PointX="3" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="LibraryAutomationModel.Yazar" Width="1.5" PointX="0.75" PointY="10.25" IsExpanded="true" />
+        <AssociationConnector Association="LibraryAutomationModel.FK__Ceza_Alım__Ceza___4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryAutomationModel.FK__Ceza_Alım__Üye_I__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryAutomationModel.FK__İşlem_Yap__Kitap__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryAutomationModel.FK__İşlem_Yap__Perso__59063A47" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryAutomationModel.FK__Kitap__Kategori___3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryAutomationModel.FK__Kitap__Yayınevi___3E52440B" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryAutomationModel.FK__Kitap__Yazar_ID__3D5E1FD2" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryAutomationModel.FK__Ödünç__Kitap_ISB__52593CB8" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryAutomationModel.FK__Stok__Kitap_ISBN__46E78A0C" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryAutomationModel.FK__Kontrol_E__Perso__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryAutomationModel.FK__Kontrol_E__Stok___5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryAutomationModel.FK__Ödünç__Üye_ID__5165187F" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryAutomationModel.FK__Personel___Perso__5535A963" ManuallyRouted="false" />
+        <AssociationConnector Association="LibraryAutomationModel.FK__Yayınevi___Yayın__4222D4EF" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="LibraryAutomationModel.ILETISIM" Width="1.5" PointX="7.375" PointY="4.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

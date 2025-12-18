@@ -1,0 +1,42 @@
+﻿@using Library.Models.Entity
+@using PagedList
+@using PagedList.Mvc
+@model PagedList.IPagedList<Üye>
+@{
+
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+<h2>Üyeler</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>ÜYE ID</th>
+        <th>ÜYE ADI</th>
+        <th>ÜYE SOYADI</th>
+        <th>ÜYE TELEFON</th>
+        <th>ÜYE MAİL</th>
+        <th>ÜYE DOĞUM TARİHİ</th>
+        <th>SİL</th>
+        <th>GÜNCELLE</th>
+        <th>KİTAP GEÇMİŞİ</th>
+    </tr>
+    @foreach (var uye in Model)
+    {
+        <tr>
+            <td>@uye.Üye_ID</td>
+            <td>@uye.Üye_Ad</td>
+            <td>@uye.Üye_Soyad</td>
+            <td>@uye.Üye_Tel</td>
+            <td>@uye.Üye_Mail</td>
+            <td>@(uye.Üye_DoğumTarihi.HasValue ? uye.Üye_DoğumTarihi.Value.ToString("dd.MM.yyyy") : "")</td>
+            <td><a href="/Uye/UyeSil/@uye.Üye_ID" class="btn btn-danger">Sil</a></td>
+            <td><a href="/Uye/UyeGetir/@uye.Üye_ID" class="btn btn-success">Güncelle</a></td>
+            <td><a href="/Uye/UyeKitapGecmis/@uye.Üye_ID" class="btn btn-success" style="background-color:lightseagreen">Kitap Geçmişi</a></td>
+        </tr>
+    }
+</table>
+@Html.PagedListPager((IPagedList)Model, sayfa => Url.Action("Index", new { sayfa }))
+
+<a href="/Uye/UyeEkle/" class="btn btn-primary">Yeni Üye Ekle</a>

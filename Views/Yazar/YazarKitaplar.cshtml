@@ -1,0 +1,27 @@
+﻿@model List<Library.Models.Entity.Kitap>
+@{
+    ViewBag.Title = "YazarKitaplar";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+<h2>@ViewBag.yazar adlı yazarın kitapları</h2>
+
+<table class="table table-bordered">
+    <tr style="background-color:lightgray">
+        <th>Kitap ISBN</th>
+        <th>Kitap Adı</th>
+        <th>Tür</th>
+        <th>Basım Yılı</th>
+        <th>Sayfa</th>
+    </tr>
+    @foreach (var kitap in Model)
+    {
+        <tr>
+            <td>@kitap.Kitap_ISBN</td>
+            <td>@kitap.Kitap_Ad</td>
+            <td>@kitap.Kategori_ID</td>
+            <td>@kitap.Yayın_Tarihi</td>
+            <td>@kitap.Sayfa_Sayısı</td>
+        </tr>
+    }
+</table>

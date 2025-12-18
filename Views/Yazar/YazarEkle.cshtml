@@ -1,0 +1,21 @@
+﻿@model Library.Models.Entity.Yazar
+@{
+    ViewBag.Title = "YazarEkle";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+<form class="form-group" method="post">
+    <div></div>
+    <div style="margin-top:15px">
+        <label>Yazar ID</label>
+        @Html.TextBoxFor(y => y.Yazar_ID, new { @class = "form-control" })
+        @Html.ValidationMessageFor(y => y.Yazar_ID)
+    </div>
+    <div style="margin-top:15px">
+        <label>Yazar</label>
+        @Html.TextBoxFor(y => y.Yazar1, new { @class = "form-control" })
+        @Html.ValidationMessageFor(y => y.Yazar1)
+    </div>
+    <div style="margin-top:15px">
+        <button class="btn btn-info">Yazar Ekle</button>
+    </div>
+</form>

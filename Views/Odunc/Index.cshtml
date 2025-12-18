@@ -1,0 +1,39 @@
+﻿@using Library.Models.Entity
+@model List<Ödünç>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+<h2>Ödünç Kitap Listesi</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>İşlem ID</th>
+            <th>Kitap Adı</th>
+            <th>Üye</th>
+            <th>Alış Tarihi</th>
+            <th>İade Tarihi</th>
+            <th>İade Al</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var k in Model)
+        {
+            <tr>
+                <td>@k.Ödünç_ID</td>
+                <td>@k.Kitap.Kitap_Ad</td>
+                <td>@k.Üye.Üye_Ad @k.Üye.Üye_Soyad</td>
+                <td>@(k.Alış_Tarihi.HasValue ? k.Alış_Tarihi.Value.ToString("dd/MM/yyyy") : "-")</td>
+                <td>@(k.Teslim_Tarihi.HasValue ? k.Teslim_Tarihi.Value.ToString("dd/MM/yyyy") : "-")</td>
+                <td>
+                    <a href="/Odunc/Odunciade/@k.Ödünç_ID" class="btn btn-default" style="background-color:#64d8ca; color:white">
+                        Kitabı İade Et
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

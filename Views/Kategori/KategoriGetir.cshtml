@@ -1,0 +1,21 @@
+﻿@model Library.Models.Entity.Kategori
+@{
+    ViewBag.Title = "KategoriGetir";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+@using (Html.BeginForm("KategoriGuncelle", "Kategori", FormMethod.Post))
+{
+    <div style=" margin-bottom:15px"></div>
+    <div class="form-group">
+        @Html.LabelFor(k => k.Kategori_ID)
+        @Html.TextBoxFor(k => k.Kategori_ID, new { @class = "form-control" })
+        <br />
+        @*Html.LabelFor(k=>k.Kategori_Tür)*@
+        <label>KATEGORİ ADI</label>
+        @Html.TextBoxFor(k => k.Kategori_Tür, new { @class = "form-control" })
+    </div>
+    <div>
+        <button class="btn btn-warning">Güncelle</button>
+    </div>
+}

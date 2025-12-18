@@ -1,0 +1,29 @@
+﻿@model List<Library.Models.Entity.Personel>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+<h2>Personel Listesi</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>PERSONEL ID</th>
+        <th>PERSONEL ADI</th>
+        <th>PERSONEL SOYADI</th>
+        <th>SİL</th>
+        <th>GÜNCELLE</th>
+    </tr>
+    @foreach (var prs in Model)
+    {
+        <tr>
+            <td>@prs.Personel_ID</td>
+            <td>@prs.Personel_Ad</td>
+            <td>@prs.Personel_Soyad</td>
+            <td><a href="/Personel/PersonelSil/@prs.Personel_ID" class="btn btn-danger">Sil</a></td>
+            <td><a href="/Personel/PersonelGetir/@prs.Personel_ID" class="btn btn-success">Güncelle</a></td>
+        </tr>
+    }
+</table>
+
+<a href="/Personel/PersonelEkle/" class="btn btn-primary">Yeni Personel Ekle</a>

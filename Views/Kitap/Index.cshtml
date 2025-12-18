@@ -1,0 +1,47 @@
+﻿@using Library.Models.Entity
+@model List<Kitap>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+<h2>Kitap Sayfası</h2>
+
+@using (Html.BeginForm("Index", "Kitap", FormMethod.Get))
+{
+    <div style="margin-bottom:15px; margin-top:15px;">
+        <b>Aranacak Kitap Adını Girin: &nbsp</b> @Html.TextBox("p")
+        <input type="submit" value="Ara" />
+    </div>
+}
+
+<table class="table table-bordered">
+    <tr>
+        <th>Kitap ISBN</th>
+        <th>Kitap Adı</th>
+        <th>Yazar</th>
+        <th>Kategori</th>
+        <th>Yayın Tarihi</th>
+        <th>Yayınevi </th>
+        <th>Sayfa Sayısı</th>
+        <th>Raf</th>
+        <th>Sil</th>
+        <th>Güncelle</th>
+    </tr>
+    @foreach (var k in Model)
+    {
+        <tr>
+            <td>@k.Kitap_ISBN</td>
+            <td>@k.Kitap_Ad</td>
+            <td>@k.Yazar_ID&nbsp;</td>
+            <td>@k.Kategori_ID</td>
+            <td>@k.Yayın_Tarihi</td>
+            <td>@k.Yayınevi_ID</td>
+            <td>@k.Sayfa_Sayısı</td>
+            <td>@k.Raf</td>
+            <td><a href="/Kitap/KitapSil/@k.Kitap_ISBN" class="btn btn-danger">Sil</a></td>
+            <td><a href="/Kitap/KitapGetir/@k.Kitap_ISBN" class="btn btn-success">Güncelle</a></td>
+        </tr>
+    }
+</table>
+<a href="/Kitap/KitapEkle" class="btn btn-primary">Yeni Kitap Ekle</a>

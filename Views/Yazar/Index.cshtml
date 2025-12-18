@@ -1,0 +1,26 @@
+﻿@using Library.Models.Entity
+@model List<Yazar>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/Layout.cshtml";
+}
+
+<h2>Yazarlar</h2>
+
+<table class="table table-striped">
+    <tr style="background-color:rgb(252, 178, 22)">
+        <th>Yazar ID</th>
+        <th>Yazar</th>
+    </tr>
+    @foreach (var y in Model)
+    {
+        <tr>
+            <td>@y.Yazar_ID</td>
+            <td>@y.Yazar1</td>
+            <td>@Html.ActionLink("Sil", "YazarSil", new { id = y.Yazar_ID }, new { @class = "btn btn-danger", onclick = "return confirm('Silmek İstiyor Musunuz?')" })</td>
+            <td><a href="/Yazar/YazarGetir/@y.Yazar_ID" class="btn btn-warning">Güncelle</a></td>
+            <td><a href="/Yazar/YazarKitaplar/@y.Yazar_ID" class="btn btn-default" style="background-color:lightseagreen">Yazarın Kitapları</a></td>
+        </tr>
+    }
+</table>
+<a class="btn btn-primary" href="/Yazar/YazarEkle/">Yeni Yazar Ekle</a>
